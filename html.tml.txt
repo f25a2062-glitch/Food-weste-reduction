@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculus in Food Security: Waste Reduction Dynamics</title>
+    <!-- Tailwind CSS CDN for sleek, responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN for clean graphing and animations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
+
+    <div class="container mx-auto px-4 py-8 max-w-5xl">
+        <!-- Header Section -->
+        <header class="text-center mb-10 border-b border-emerald-800 pb-6">
+            <span class="bg-emerald-500/20 text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
+                SFM: Food Security & Bioscience Application
+            </span>
+            <h1 class="text-3xl md:text-4xl font-bold mt-3 text-white">
+                Application of Derivatives in Food Waste Reduction
+            </h1>
+            <p class="text-emerald-400 mt-2 text-sm md:text-base">
+                Optimizing Microscopic Composting Kinetics of Municipal Food Waste in Malaysia
+            </p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Column: Context & Mathematical Modeling -->
+            <div class="lg:col-span-1 space-y-6">
+                <div class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 shadow-xl">
+                    <h2 class="text-xl font-semibold text-emerald-400 mb-3">The Bioscience Problem</h2>
+                    <p class="text-slate-300 text-sm leading-relaxed text-justify">
+                        According to SWCorp Malaysia, food waste makes up roughly 45% of municipal solid waste. Instead of letting it clog landfills and produce methane, food security initiatives convert this mass into localized agricultural bio-fertilizers. 
+                    </p>
+                    <p class="text-slate-300 text-sm leading-relaxed text-justify mt-3">
+                        Using derivatives, we can track the exact <strong>rate of decomposition</strong> of organic matter (measured as Volatile Solids mass). Knowing when the degradation rate peaks allows waste management systems to optimize oxygen rotation and maximize output.
+                    </p>
+                    <div class="mt-4 p-3 bg-emerald-950/40 rounded-lg border border-emerald-900/50 text-[11px] text-slate-400">
+                        <span class="font-semibold text-emerald-400 block mb-1">Realistic Benchmark Data Reference:</span>
+                        Parameters adapted from empirical trials recorded in the <em>"Malaysian Journal of Science"</em> and structural reports on municipal organic recycling by <em>SWCorp Malaysia (Solid Waste and Public Cleansing Management Corporation)</em>.
+                    </div>
+                </div>
+
+                <div class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 shadow-xl space-y-4">
+                    <h2 class="text-xl font-semibold text-emerald-400 mb-1">The Calculus Model</h2>
+                    <p class="text-xs text-slate-400">Modeling the remaining organic waste mass $f(x)$ over a 30-day accelerated bio-composting cycle:</p>
+                    
+                    <!-- Mathematical Equations -->
+                    <div class="space-y-3 pt-2">
+                        <div class="p-3 bg-slate-950 rounded-xl border border-slate-800">
+                            <span class="text-xs text-slate-400 block mb-1">Waste Mass Function:</span>
+                            <div class="text-sm font-mono text-emerald-400 font-bold">f(x) = 400 &middot; e^(-0.08x)</div>
+                            <span class="text-[11px] text-slate-500 block mt-1">Where x = Days; f(x) = Remaining Organic Mass (kg)</span>
+                        </div>
+                        
+                        <div class="p-3 bg-slate-950 rounded-xl border border-slate-800">
+                            <span class="text-xs text-slate-400 block mb-1">First Derivative (Rate of Change):</span>
+                            <div class="text-sm font-mono text-amber-400 font-bold">f'(x) = -32 &middot; e^(-0.08x)</div>
+                            <span class="text-[11px] text-slate-500 block mt-1">Measures instantaneous breakdown velocity (kg/day)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Interactive Graph & Live Analytics Output -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Live Chart Container -->
+                <div class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 shadow-xl">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-medium text-white">Biokinetic Organic Decay Curve</h3>
+                        <span class="text-xs text-amber-400 animate-pulse bg-amber-500/10 px-2 py-1 rounded border border-amber-500/20">
+                            💡 Click on any point on the line graph to analyze rates
+                        </span>
+                    </div>
+                    <div class="relative w-full h-[320px]">
+                        <canvas id="decayChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Interactive Analytical Result Output (Changes dynamically on user click) -->
+                <div id="analysisPanel" class="bg-slate-900 border border-slate-800 p-6 rounded-2xl shadow-xl transition-all duration-300">
+                    <h3 class="text-md font-semibold text-emerald-400 mb-3 flex items-center gap-2">
+                        <span class="flex h-2 w-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        Real-Time Biokinetic Analysis Output
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="statsGrid">
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="text-xs text-slate-400 block">Selected Timeframe</span>
+                            <span id="outTime" class="text-xl font-bold text-white">Day 0.0</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="text-xs text-slate-400 block">Remaining Waste f(x)</span>
+                            <span id="outValue" class="text-xl font-bold text-emerald-400">400.00 kg</span>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <span class="text-xs text-slate-400 block">Decomp. Velocity f'(x)</span>
+                            <span id="outDerivative" class="text-xl font-bold text-amber-400">-32.00 kg/day</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 p-4 bg-slate-950 rounded-xl border border-slate-800">
+                        <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider block mb-1">Layman Scientific Breakdown:</span>
+                        <p id="outExplanation" class="text-sm text-slate-300 italic leading-relaxed">
+                            Click on any data marker along the green graph line above to trigger the derivative engine. It will calculate the precise speed of waste conversion and provide a structural interpretation here.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-xs text-slate-600 border-t border-slate-900 pt-4">
+            Designed for Malaysian Food Security & Agricultural Circular Economy Studies. Powered by Chart.js & Tailwind CSS.
+        </footer>
+    </div>
+
+    <!-- Application JavaScript Engine -->
+    <script>
+        // Generate dataset markers derived from: f(x) = 400 * e^(-0.08x)
+        const labels = [];
+        const dataPoints = [];
+        for (let x = 0; x <= 30; x += 1) {
+            labels.push(x);
+            dataPoints.push(400 * Math.exp(-0.08 * x));
+        }
+
+        // Initialize Chart.js configuration
+        const ctx = document.getElementById('decayChart').getContext('2d');
+        const decayChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Unconverted Food Waste Mass (kg)',
+                    data: dataPoints,
+                    borderColor: '#10b981', // emerald-500
+                    borderWidth: 3,
+                    backgroundColor: 'rgba(16, 185, 129, 0.05)',
+                    fill: true,
+                    tension: 0.2,
+                    pointBackgroundColor: '#10b981',
+                    pointHoverRadius: 9,
+                    pointHoverBackgroundColor: '#f59e0b', // amber-500
+                    pointHoverBorderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    x: {
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        title: { display: true, text: 'Composting Retention Time (Days)', color: '#94a3b8' },
+                        ticks: { color: '#94a3b8' }
+                    },
+                    y: {
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        title: { display: true, text: 'Total Bio-Mass Left (kg)', color: '#94a3b8' },
+                        ticks: { color: '#94a3b8' },
+                        suggestedMax: 450
+                    }
+                },
+                // Intercept clicks directly on the line vector chart nodes
+                onClick: (event, elements) => {
+                    if (elements.length > 0) {
+                        const index = elements[0].index;
+                        const xVal = labels[index];
+                        processCalculusOutputs(xVal);
+                    }
+                }
+            }
+        });
+
+        // Compute calculus results and map them to localized bioscience insights
+        function processCalculusOutputs(x) {
+            // Compute real values 
+            const fx = 400 * Math.exp(-0.08 * x);
+            const fPrimeX = -32 * Math.exp(-0.08 * x);
+
+            // Dynamically alter HTML DOM states
+            document.getElementById('outTime').innerText = `Day ${x.toFixed(1)}`;
+            document.getElementById('outValue').innerText = `${fx.toFixed(2)} kg`;
+            document.getElementById('outDerivative').innerText = `${fPrimeX.toFixed(2)} kg/d`;
+
+            // Visual feedback cue
+            const panel = document.getElementById('analysisPanel');
+            panel.classList.remove('border-slate-800');
+            panel.classList.add('border-emerald-500/40');
+
+            // Formulate dynamic layman explanations based on the biological composting cycle
+            let explanation = "";
+            if (x <= 7) {
+                explanation = `At Day ${x}, the composting cycle is in its highly active thermophilic phase. The negative derivative value of ${fPrimeX.toFixed(2)} kg/day shows the breakdown is very rapid. Microbes are quickly eating simple sugars and organic liquids from Malaysian kitchen waste, creating an excellent scenario for fast reduction.`;
+            } else if (x > 7 && x <= 18) {
+                explanation = `By Day ${x}, the reduction velocity has eased to ${fPrimeX.toFixed(2)} kg/day. The easy-to-digest food waste components have already dropped off. The specialized micro-organisms are now handling trickier structural components (like complex starches and fibers).`;
+            } else {
+                explanation = `At Day ${x}, the curve is flattening out. The small derivative value of ${fPrimeX.toFixed(2)} kg/day indicates that the initial organic food waste has been safely stabilized. This slow conversion rate means your compost is maturing beautifully into a stable, nutrient-dense bio-fertilizer ready to enhance soil security across local farms!`;
+            }
+
+            document.getElementById('outExplanation').innerText = explanation;
+        }
+    </script>
+</body>
+</html>
